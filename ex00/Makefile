@@ -31,6 +31,9 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
+valgrind:
+	valgrind --leak-check=full --show-leak-kinds=all ./$(NAME)
+
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re valgrind
