@@ -125,10 +125,12 @@ int	main(void)
 	std::cout << YELLOW << "\n=== SELF ASSIGNMENT ===" << RESET << std::endl;
 	{
 		Array<int> a(4);
+
 		for (unsigned int i = 0; i < a.size(); i++)
 			a[i] = i;
 
-		a = a;
+		Array<int>& self = a;
+		a = self;
 
 		printArray(a, "a (self assigned)");
 	}
